@@ -1,0 +1,24 @@
+﻿@page "/"
+@using BlazingPizza.Models
+
+<h1>Blazing Pizza</h1>
+
+<div class="pizza-list">
+    @foreach (var pizza in pizzas)
+    {
+        <div class="pizza-card">
+            <h3>@pizza.Name</h3>
+            <p>@pizza.Description</p>
+            <p><strong>@pizza.GetFormattedBasePrice()</strong></p>
+        </div>
+    }
+</div>
+
+@code {
+    private List<PizzaSpecial> pizzas = new()
+    {
+        new PizzaSpecial { Id = 1, Name = "Margherita", BasePrice = 25000m, Description = "Classic cheese and tomato" },
+        new PizzaSpecial { Id = 2, Name = "Pepperoni", BasePrice = 28000m, Description = "Pepperoni and cheese" },
+        new PizzaSpecial { Id = 3, Name = "Hawaiian", BasePrice = 30000m, Description = "Ham and pineapple" }
+    };
+}
